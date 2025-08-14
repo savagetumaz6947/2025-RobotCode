@@ -5,16 +5,15 @@
     "data": {
       "commands": [
         {
-          "type": "parallel",
+          "type": "path",
           "data": {
-            "commands": [
-              {
-                "type": "named",
-                "data": {
-                  "name": "PutI4"
-                }
-              }
-            ]
+            "pathName": "ExitToJI"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "PutI4"
           }
         },
         {
@@ -34,7 +33,7 @@
                     {
                       "type": "wait",
                       "data": {
-                        "waitTime": 0.3
+                        "waitTime": 0.7
                       }
                     },
                     {
@@ -63,6 +62,12 @@
           }
         },
         {
+          "type": "path",
+          "data": {
+            "pathName": "SourcetoLK"
+          }
+        },
+        {
           "type": "named",
           "data": {
             "name": "PutK4"
@@ -85,7 +90,7 @@
                     {
                       "type": "wait",
                       "data": {
-                        "waitTime": 0.3
+                        "waitTime": 0.7
                       }
                     },
                     {
@@ -104,6 +109,12 @@
           "type": "named",
           "data": {
             "name": "GetCoral"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "SourcetoLK"
           }
         },
         {

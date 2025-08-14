@@ -25,18 +25,21 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.generated.TunerConstants;
+import frc.robot.subsystems.AlgaePivot;
+import frc.robot.subsystems.AlgaePivot.AlgaePivotLocation;
 import frc.robot.subsystems.Arm;
-import frc.robot.subsystems.Climber;
 import frc.robot.subsystems.Arm.ArmLocation;
+import frc.robot.subsystems.Climber;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Elevator.ElevatorLocation;
 import frc.robot.subsystems.Intake;
-import frc.robot.subsystems.LedStrip;
 import frc.robot.subsystems.Intake.IntakeState;
+import frc.robot.subsystems.Intake1;
+import frc.robot.subsystems.LedStrip;
 import frc.robot.subsystems.Pivot;
-import frc.robot.subsystems.TubeLed;
 import frc.robot.subsystems.Pivot.PivotLocation;
+import frc.robot.subsystems.TubeLed;
 import frc.robot.utils.ExtendedController;
 import frc.robot.utils.ReefSelector;
 
@@ -70,10 +73,12 @@ public class RobotContainer {
     private final Elevator elevator = new Elevator();
     private final Arm arm = new Arm();
     private final Pivot pivot = new Pivot();
-    private final Intake intake = new Intake();
     private final LedStrip ledStrip = new LedStrip(() -> elevator.getHeight());
     private final TubeLed tubeLed = new TubeLed();
     private final Climber climber = new Climber();
+    private final Intake1 intake1 = new Intake1();
+    private final Intake intake = new Intake();
+    private final AlgaePivot algaePivot = new AlgaePivot();
 
     private final ReefSelector reefSelector = new ReefSelector();
 
@@ -85,6 +90,17 @@ public class RobotContainer {
         );
     };
 
+    private Function<ElevatorLocation, Command> prepareCoralToLevelG = (location) -> {
+        return Commands.parallel( 
+            arm.set(ArmLocation.DEFAULT),
+            pivot.set(PivotLocation.OUTTAKE),
+            Commands.sequence(
+                Commands.waitSeconds(0.5),
+                elevator.set(location)
+            )
+        );
+    };
+/* 
     private Command spitCoral = Commands.sequence(
         Commands.parallel(
             elevator.set(ElevatorLocation.BOTTOM),
@@ -108,7 +124,7 @@ public class RobotContainer {
             )
         )
     );
-
+*/
     private Command toIntakePosition = Commands.parallel(
         arm.set(ArmLocation.INTAKE),
         Commands.sequence(
@@ -128,7 +144,7 @@ public class RobotContainer {
                 pivot.set(PivotLocation.OUTTAKE)
             ),
                 Commands.waitSeconds(0.2),
-                intake.set(IntakeState.OUT).repeatedly().withTimeout(1),
+                //intake.set(IntakeState.OUT).repeatedly().withTimeout(1),
             Commands.parallel(
                 pivot.set(PivotLocation.INTAKE),
                 arm.set(ArmLocation.INTAKE),
@@ -149,17 +165,17 @@ public class RobotContainer {
                     Commands.runOnce(() -> reefSelector.setReef(fr, fi)),
                     Commands.parallel(
                         Commands.defer(() -> drivetrain.driveToPose(reefSelector.getSelectedPose()), Set.of(drivetrain)),
-                        Commands.defer(() -> prepareCoralToLevel.apply(reefSelector.getElevatorLocation()), Set.of(elevator, arm, pivot, intake))
+                        Commands.defer(() -> prepareCoralToLevel.apply(reefSelector.getElevatorLocation()), Set.of(elevator, arm, pivot))
                     )
                 ));
             }
         }
 
-        NamedCommands.registerCommand("SPIT", spitCoral);
+        //NamedCommands.registerCommand("SPIT", spitCoral);
 
         NamedCommands.registerCommand("ReturnToIntakePosition", toIntakePosition);
 
-        NamedCommands.registerCommand("GetCoral", intake.set(IntakeState.IN).repeatedly().withTimeout(0.5));
+        //NamedCommands.registerCommand("GetCoral", intake.set(IntakeState.IN).repeatedly().withTimeout(0.8));
 
         autoChooser = AutoBuilder.buildAutoChooser();
         SmartDashboard.putData("Auto Chooser", autoChooser);
@@ -218,7 +234,7 @@ public class RobotContainer {
         climber.setDefaultCommand(climber.setVoltageCommand(() -> operator.getRightY()));
 
         joystick.rightTrigger().onTrue(Commands.runOnce(() -> {
-            speedSupplier = () -> MaxSpeed * 0.55;
+            speedSupplier = () -> MaxSpeed * 0.45;
         }));
         joystick.rightTrigger().onFalse(Commands.runOnce(() -> {
             speedSupplier = () -> MaxSpeed * 0.2; // default speed is 20% theoretical max speed
@@ -231,29 +247,29 @@ public class RobotContainer {
             )
         );
 
-        joystick.a().whileTrue(
+        joystick.rightStick().whileTrue(
             Commands.parallel( 
                 elevator.set(ElevatorLocation.DOWNINTAKE),
                 arm.set(ArmLocation.GROUND),
-                intake.set(IntakeState.IN).repeatedly(),
+                //intake.set(IntakeState.IN).repeatedly(),
                 pivot.set(PivotLocation.INTAKE)
             )
         );
         
-        joystick.a().toggleOnFalse(prepareCoralToLevel.apply(ElevatorLocation.BOTTOM));
+        joystick.rightStick().toggleOnFalse(prepareCoralToLevelG.apply(ElevatorLocation.BOTTOM));
 
         joystick.x().onTrue(Commands.parallel(
             elevator.set(ElevatorLocation.BOTTOM),
             pivot.set(PivotLocation.INTAKE),
-            arm.set(ArmLocation.INTAKE),
-            intake.set(IntakeState.IN).repeatedly().withTimeout(3)
+            arm.set(ArmLocation.INTAKE)
+            //intake.set(IntakeState.IN).repeatedly().withTimeout(3)
         ));
 
         // joystick.a().onTrue(putCoralToLevel.apply(ElevatorLocation.BOTTOM));
         // joystick.b().onTrue(putCoralToLevel.apply(ElevatorLocation.MID));
         //joystick.povUp().onTrue(putCoralToLevel.apply(ElevatorLocation.TOP));
         
-        joystick.b().onTrue(spitCoral);
+        //joystick.b().onTrue(spitCoral);
 
         joystick.y().onTrue(Commands.sequence(
             pivot.set(PivotLocation.INTAKE),
@@ -265,18 +281,29 @@ public class RobotContainer {
             arm.eStop(),
             pivot.eStop(),
             elevator.eStop(),
-            intake.eStop(),
+            intake1.eStop(),
             Commands.runOnce(() -> {}, drivetrain)
         ));
 
         operator.y().onTrue(Commands.sequence(
-            pivot.set(PivotLocation.INTAKE),
-            arm.set(ArmLocation.DEFAULT),
-            elevator.set(ElevatorLocation.BOTTOM)
+            algaePivot.set(AlgaePivotLocation.INTAKE)
         ));  
 
+        operator.x().onTrue(Commands.sequence(
+            elevator.set(ElevatorLocation.BOTTOM),
+            arm.set(ArmLocation.DEFAULT)   
+        ));
 
-        operator.b().onTrue(intake.set(IntakeState.L1).repeatedly().withTimeout(0.6));
+        operator.a().onTrue(intake.set(IntakeState.IN).repeatedly().withTimeout(3));
+
+        operator.b().onTrue(Commands.sequence(
+            arm.set(ArmLocation.INTAKE),
+            Commands.parallel(
+                intake1.runIntakeForSeconds(-15.0, 5.0),
+                intake.set(IntakeState.OUT).repeatedly().withTimeout(5.0)
+            )
+        ));
+        
 
         /* operator.rightBumper().onTrue(Commands.sequence(
             elevator.set(ElevatorLocation.ALGAE),
@@ -285,9 +312,9 @@ public class RobotContainer {
             intake.set(IntakeState.OUT)
         )); */
 
-        operator.rightBumper().onTrue(Commands.parallel(
-            arm.set(ArmLocation.CLIMB),
-            pivot.set(PivotLocation.INTAKE),
+        operator.rightBumper().onTrue(Commands.sequence(
+            elevator.set(ElevatorLocation.TOP),
+            intake1.runIntakeForSeconds(-6.0, 1.0),
             elevator.set(ElevatorLocation.BOTTOM)
         ));
 

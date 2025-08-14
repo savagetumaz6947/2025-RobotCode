@@ -35,7 +35,7 @@ public class Elevator extends SubsystemBase {
     final MotionMagicVoltage motionMagicRequest = new MotionMagicVoltage(1).withSlot(0);
 
     public enum ElevatorLocation {
-        BOTTOM, MID, TOP, UNDEFINED, ALGAE, SOURCE, DOWNINTAKE
+        BOTTOM, MID, TOP, UNDEFINED, ALGAE35, SOURCE, DOWNINTAKE, ALGAE25
     }
 
     private static Map<ElevatorLocation, Double> locationsMap = new HashMap<>();
@@ -46,8 +46,8 @@ public class Elevator extends SubsystemBase {
 
     public Elevator() {
         MotionMagicConfigs motionMagicConfigs = new MotionMagicConfigs();
-        motionMagicConfigs.MotionMagicAcceleration = 100;
-        motionMagicConfigs.MotionMagicCruiseVelocity = 150;
+        motionMagicConfigs.MotionMagicAcceleration = 20;
+        motionMagicConfigs.MotionMagicCruiseVelocity = 60;
         motionMagicConfigs.MotionMagicJerk = 500;
        
         Slot0Configs elevatorSlot0Configs = new Slot0Configs();
@@ -70,12 +70,13 @@ public class Elevator extends SubsystemBase {
         right.setNeutralMode(NeutralModeValue.Brake);
         right.setControl(new Follower(left.getDeviceID(), false));
 
-        locationsMap.put(ElevatorLocation.BOTTOM, 2.0);
-        locationsMap.put(ElevatorLocation.MID, 15.0);
-        locationsMap.put(ElevatorLocation.TOP, 32.0);
-        locationsMap.put(ElevatorLocation.ALGAE, 20.0);
+        locationsMap.put(ElevatorLocation.BOTTOM, -2.0);
+        locationsMap.put(ElevatorLocation.MID, 14.0);
+        locationsMap.put(ElevatorLocation.TOP, 23.0);
+        locationsMap.put(ElevatorLocation.ALGAE35, 26.0);
+        locationsMap.put(ElevatorLocation.ALGAE25, 12.0);
         locationsMap.put(ElevatorLocation.SOURCE, 6.0);
-        locationsMap.put(ElevatorLocation.DOWNINTAKE, 5.0);
+        locationsMap.put(ElevatorLocation.DOWNINTAKE, 7.0);
 
         this.setDefaultCommand(this.set(() -> 0.0).repeatedly());
 
@@ -98,7 +99,7 @@ public class Elevator extends SubsystemBase {
         return this.run(() ->{
             double targetPosition = locationsMap.get(position);
             left.setControl(motionMagicRequest.withPosition(targetPosition).withFeedForward(getFeedForward()));
-        }).until(() -> MathUtil.isNear(locationsMap.get(position), left.getPosition().getValueAsDouble(), 3));
+        }).until(() -> MathUtil.isNear(locationsMap.get(position), left.getPosition().getValueAsDouble(), 2.8));
     }
 
     public double getFeedForward() {

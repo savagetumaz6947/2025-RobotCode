@@ -28,11 +28,11 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Robot;
 
 public class Arm extends SubsystemBase {
-    private TalonFX motor = new TalonFX(23, "rio");
+    private TalonFX motor = new TalonFX(6, "rio");
     private final MotionMagicVoltage motionMagicRequest = new MotionMagicVoltage(0.9).withSlot(0);
 
     public enum ArmLocation {
-        INTAKE, UNDEFINED, DEFAULT, GROUND, TOP, ALGAE, SPIT, CLIMB
+        INTAKE, UNDEFINED, DEFAULT, GROUND, TOP, ALGAE, SPIT, CLIMB, L1
     }
 
     private Map<ArmLocation, Double> locationsMap = new HashMap<>();
@@ -64,12 +64,13 @@ public class Arm extends SubsystemBase {
         motor.setNeutralMode(NeutralModeValue.Brake);
 
         locationsMap.put(ArmLocation.INTAKE, 15.0);
-        locationsMap.put(ArmLocation.TOP, -29.0);
+        locationsMap.put(ArmLocation.TOP, -1.0);
         locationsMap.put(ArmLocation.SPIT, -50.0);
         locationsMap.put(ArmLocation.DEFAULT, 0.0);
-        locationsMap.put(ArmLocation.GROUND, -72.0);
-        locationsMap.put(ArmLocation.ALGAE, -70.0);
+        locationsMap.put(ArmLocation.GROUND, -87.0);
+        locationsMap.put(ArmLocation.ALGAE, -37.0);
         locationsMap.put(ArmLocation.CLIMB, -60.0);
+        locationsMap.put(ArmLocation.L1, -35.0);
 
 
         this.setDefaultCommand(this.set(() -> 0.0).repeatedly());

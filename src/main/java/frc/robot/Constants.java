@@ -38,15 +38,15 @@ public class Constants {
                     360, 12, false);// 2.2
 
             // These constraints are solely used in the driveToPose() function by PIDControl.
-            public static final double TRANSLATION_kP = 2.3;//10
-            public static final double TRANSLATION_kI = 0.0;//.5
+            public static final double TRANSLATION_kP = 2.5;//10
+            public static final double TRANSLATION_kI = 0.05;//.5
             public static final double TRANSLATION_kD = 0.0;//0
-            public static final double TRANSLATION_TOLERANCE = 0.04;//0.02
+            public static final double TRANSLATION_TOLERANCE = 0.05;//0.02
 
             public static final double ROTATION_kP = 1;//3
             public static final double ROTATION_kI = 0.0;
             public static final double ROTATION_kD = 0.0;//0
-            public static final double ROTATION_TOLERANCE = Units.degreesToRadians(2.5);//2
+            public static final double ROTATION_TOLERANCE = Units.degreesToRadians(2);//2
         }
     }
 
@@ -58,7 +58,7 @@ public class Constants {
         public static final Transform3d ROBOT_TO_CAM = new Transform3d(new Translation3d(-0.300, -0.075, 0.202),
                 new Rotation3d(Degrees.of(0), Degrees.of(-12), Degrees.of(160)));
         // Distance from camera to tag
-        public static final Distance MAX_DISTANCE = Meters.of(1);
+        public static final Distance MAX_DISTANCE = Meters.of(3);
         public static final double MAX_AMBIGUITY = 0.15;
 
         public static class Simulated {
@@ -91,11 +91,11 @@ public class Constants {
     public static class ReefSelector {
         // Apriltag-relative offsets used to calculate the robot's desired Pose when scoring from its AprilTag.
         // X_OFFSET should always be negative (away from the tag).
-        public static Distance X_OFFSET = Meters.of(-0.55);//-0.60
+        public static Distance X_OFFSET = Meters.of(-0.54);//-0.60
    
         // LEFT_Y_OFFSET is assumed to be positive (LEFT reef). The reason for this is that A1, the default scoring location, is on the left.
         public static Distance LEFT_Y_OFFSET = Meters.of(0.08);//16
-        public static Distance RIGHT_Y_OFFSET = Meters.of(-0.29);//-16
+        public static Distance RIGHT_Y_OFFSET = Meters.of(-0.28);//-16
 
         // These are the AprilTag IDs of the desired scoring locations.
         // A-B shares one AprilTag, C-D shares one AprilTag, and so on.
