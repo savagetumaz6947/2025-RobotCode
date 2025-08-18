@@ -290,33 +290,45 @@ public class RobotContainer {
         ));  
 
         operator.x().onTrue(Commands.sequence(
-            elevator.set(ElevatorLocation.BOTTOM),
-            arm.set(ArmLocation.DEFAULT)   
+            arm.set(ArmLocation.DEFAULT),  
+            elevator.set(ElevatorLocation.BOTTOM)
         ));
 
-        operator.a().onTrue(intake.set(IntakeState.IN).repeatedly().withTimeout(3));
+        operator.a().onTrue(Commands.sequence(
+            Commands.parallel(
+                arm.set(ArmLocation.DEFAULT),
+                intake.set(IntakeState.IN).repeatedly().withTimeout(3)
+            ),
+            arm.set(ArmLocation.DEFAULT)
+        ));
 
         operator.b().onTrue(Commands.sequence(
-            arm.set(ArmLocation.INTAKE),
             Commands.parallel(
-                intake1.runIntakeForSeconds(-15.0, 5.0),
-                intake.set(IntakeState.OUT).repeatedly().withTimeout(5.0)
+                elevator.set(ElevatorLocation.ALGAE35)
+            ),
+            intake1.runIntakeForSeconds(-30.0, 2.0),
+            Commands.parallel(
+                arm.set(ArmLocation.DEFAULT),
+                elevator.set(ElevatorLocation.BOTTOM)
             )
         ));
         
 
-        /* operator.rightBumper().onTrue(Commands.sequence(
-            elevator.set(ElevatorLocation.ALGAE),
-            arm.set(ArmLocation.ALGAE),
-
-            intake.set(IntakeState.OUT)
-        )); */
-
+        operator.rightBumper().onTrue(Commands.sequence(
+            elevator.set(ElevatorLocation.ALGAE25),
+            arm.set(ArmLocation.TOP),
+            Commands.parallel(
+                intake1.runIntakeForSeconds(-30.0, 1),
+                intake.set(IntakeState.OUT).repeatedly().withTimeout(1)
+            )
+        ));
+        /* 
         operator.rightBumper().onTrue(Commands.sequence(
             elevator.set(ElevatorLocation.TOP),
             intake1.runIntakeForSeconds(-6.0, 1.0),
             elevator.set(ElevatorLocation.BOTTOM)
         ));
+        */
 
         operator.povUp().onTrue(Commands.runOnce(() -> reefSelector.goUp()));
         operator.povDown().onTrue(Commands.runOnce(() -> reefSelector.goDown()));

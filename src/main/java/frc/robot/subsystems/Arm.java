@@ -63,8 +63,8 @@ public class Arm extends SubsystemBase {
         motor.setPosition(0);
         motor.setNeutralMode(NeutralModeValue.Brake);
 
-        locationsMap.put(ArmLocation.INTAKE, 15.0);
-        locationsMap.put(ArmLocation.TOP, -1.0);
+        locationsMap.put(ArmLocation.INTAKE, -5.0);
+        locationsMap.put(ArmLocation.TOP, 15.0);
         locationsMap.put(ArmLocation.SPIT, -50.0);
         locationsMap.put(ArmLocation.DEFAULT, 0.0);
         locationsMap.put(ArmLocation.GROUND, -87.0);

@@ -44,7 +44,7 @@ public class Intake extends SubsystemBase {
         sparkMaxConfig.smartCurrentLimit(20, 20);
         motor.configure(sparkMaxConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
-        stateMap.put(IntakeState.DEFAULT, 0.0);
+        stateMap.put(IntakeState.DEFAULT, -1.0);
         stateMap.put(IntakeState.IN, -12.0);
         stateMap.put(IntakeState.OUT, 12.0);
         stateMap.put(IntakeState.L1, -5.0);

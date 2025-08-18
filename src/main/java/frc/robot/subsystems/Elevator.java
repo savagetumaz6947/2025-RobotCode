@@ -71,10 +71,10 @@ public class Elevator extends SubsystemBase {
         right.setControl(new Follower(left.getDeviceID(), false));
 
         locationsMap.put(ElevatorLocation.BOTTOM, -2.0);
-        locationsMap.put(ElevatorLocation.MID, 14.0);
-        locationsMap.put(ElevatorLocation.TOP, 23.0);
-        locationsMap.put(ElevatorLocation.ALGAE35, 26.0);
-        locationsMap.put(ElevatorLocation.ALGAE25, 12.0);
+        locationsMap.put(ElevatorLocation.MID, 14.0);//l2
+        locationsMap.put(ElevatorLocation.TOP, 21.0);//l3
+        locationsMap.put(ElevatorLocation.ALGAE35, 30.0);//l4
+        locationsMap.put(ElevatorLocation.ALGAE25,9.0);
         locationsMap.put(ElevatorLocation.SOURCE, 6.0);
         locationsMap.put(ElevatorLocation.DOWNINTAKE, 7.0);
 
