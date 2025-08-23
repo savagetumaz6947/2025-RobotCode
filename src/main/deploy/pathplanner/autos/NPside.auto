@@ -33,20 +33,13 @@
                     {
                       "type": "wait",
                       "data": {
-                        "waitTime": 0.7
+                        "waitTime": 1.1
                       }
                     },
                     {
-                      "type": "parallel",
+                      "type": "path",
                       "data": {
-                        "commands": [
-                          {
-                            "type": "path",
-                            "data": {
-                              "pathName": "IJtoSource"
-                            }
-                          }
-                        ]
+                        "pathName": "IJtoSource"
                       }
                     }
                   ]
@@ -90,7 +83,7 @@
                     {
                       "type": "wait",
                       "data": {
-                        "waitTime": 0.7
+                        "waitTime": 1.1
                       }
                     },
                     {
@@ -140,7 +133,7 @@
                     {
                       "type": "wait",
                       "data": {
-                        "waitTime": 0.25
+                        "waitTime": 0.7
                       }
                     },
                     {

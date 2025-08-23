@@ -5,45 +5,57 @@
     "data": {
       "commands": [
         {
-          "type": "named",
-          "data": {
-            "name": "PutArmSafe"
-          }
-        },
-        {
           "type": "path",
           "data": {
-            "pathName": "ExitToEF"
+            "pathName": "ExitToGH"
           }
         },
         {
           "type": "named",
           "data": {
-            "name": "PutF4"
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "EFtoSource"
+            "name": "PutG4"
           }
         },
         {
           "type": "named",
           "data": {
-            "name": "GetCoral"
+            "name": "SPIT"
           }
         },
         {
           "type": "path",
           "data": {
-            "pathName": "SourceToCD"
+            "pathName": "CENTER"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "algae"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "default"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "GHtoNet"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "ShootAlgae"
           }
         }
       ]
     }
   },
-  "resetOdom": false,
+  "resetOdom": true,
   "folder": null,
   "choreoAuto": false
 }

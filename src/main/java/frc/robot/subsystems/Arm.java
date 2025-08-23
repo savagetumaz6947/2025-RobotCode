@@ -32,7 +32,7 @@ public class Arm extends SubsystemBase {
     private final MotionMagicVoltage motionMagicRequest = new MotionMagicVoltage(0.9).withSlot(0);
 
     public enum ArmLocation {
-        INTAKE, UNDEFINED, DEFAULT, GROUND, TOP, ALGAE, SPIT, CLIMB, L1
+        INTAKE, UNDEFINED, DEFAULT, NET, TOP, ALGAE, SPIT, CLIMB, LOCK
     }
 
     private Map<ArmLocation, Double> locationsMap = new HashMap<>();
@@ -64,13 +64,13 @@ public class Arm extends SubsystemBase {
         motor.setNeutralMode(NeutralModeValue.Brake);
 
         locationsMap.put(ArmLocation.INTAKE, -5.0);
-        locationsMap.put(ArmLocation.TOP, 15.0);
+        locationsMap.put(ArmLocation.TOP, 23.0);
         locationsMap.put(ArmLocation.SPIT, -50.0);
         locationsMap.put(ArmLocation.DEFAULT, 0.0);
-        locationsMap.put(ArmLocation.GROUND, -87.0);
-        locationsMap.put(ArmLocation.ALGAE, -37.0);
-        locationsMap.put(ArmLocation.CLIMB, -60.0);
-        locationsMap.put(ArmLocation.L1, -35.0);
+        locationsMap.put(ArmLocation.NET, -10.0);
+        locationsMap.put(ArmLocation.ALGAE, 47.0);
+        locationsMap.put(ArmLocation.CLIMB, 45.0);
+        locationsMap.put(ArmLocation.LOCK, -10.0);
 
 
         this.setDefaultCommand(this.set(() -> 0.0).repeatedly());

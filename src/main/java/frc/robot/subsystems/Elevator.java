@@ -35,7 +35,7 @@ public class Elevator extends SubsystemBase {
     final MotionMagicVoltage motionMagicRequest = new MotionMagicVoltage(1).withSlot(0);
 
     public enum ElevatorLocation {
-        BOTTOM, MID, TOP, UNDEFINED, ALGAE35, SOURCE, DOWNINTAKE, ALGAE25
+        BOTTOM, MID, TOP, UNDEFINED, ALGAE35, SOURCE, CLIMB, ALGAE25, NET
     }
 
     private static Map<ElevatorLocation, Double> locationsMap = new HashMap<>();
@@ -46,8 +46,8 @@ public class Elevator extends SubsystemBase {
 
     public Elevator() {
         MotionMagicConfigs motionMagicConfigs = new MotionMagicConfigs();
-        motionMagicConfigs.MotionMagicAcceleration = 20;
-        motionMagicConfigs.MotionMagicCruiseVelocity = 60;
+        motionMagicConfigs.MotionMagicAcceleration = 60;
+        motionMagicConfigs.MotionMagicCruiseVelocity = 120;
         motionMagicConfigs.MotionMagicJerk = 500;
        
         Slot0Configs elevatorSlot0Configs = new Slot0Configs();
@@ -70,13 +70,14 @@ public class Elevator extends SubsystemBase {
         right.setNeutralMode(NeutralModeValue.Brake);
         right.setControl(new Follower(left.getDeviceID(), false));
 
-        locationsMap.put(ElevatorLocation.BOTTOM, -2.0);
-        locationsMap.put(ElevatorLocation.MID, 14.0);//l2
-        locationsMap.put(ElevatorLocation.TOP, 21.0);//l3
-        locationsMap.put(ElevatorLocation.ALGAE35, 30.0);//l4
-        locationsMap.put(ElevatorLocation.ALGAE25,9.0);
-        locationsMap.put(ElevatorLocation.SOURCE, 6.0);
-        locationsMap.put(ElevatorLocation.DOWNINTAKE, 7.0);
+        locationsMap.put(ElevatorLocation.BOTTOM, 14.0);//l2, -2.0
+        locationsMap.put(ElevatorLocation.MID, 21.0);//l3
+        locationsMap.put(ElevatorLocation.TOP, 31.5);//l4
+        locationsMap.put(ElevatorLocation.ALGAE35, 17.0);//algae high
+        locationsMap.put(ElevatorLocation.ALGAE25,9.0);//low algae
+        locationsMap.put(ElevatorLocation.SOURCE, 2.0);
+        locationsMap.put(ElevatorLocation.CLIMB, 3.0);
+        locationsMap.put(ElevatorLocation.NET, 34.0);
 
         this.setDefaultCommand(this.set(() -> 0.0).repeatedly());
 

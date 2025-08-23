@@ -29,7 +29,7 @@ public class Intake extends SubsystemBase {
     private SparkMaxSim motorSim;
 
     public enum IntakeState {
-        IN, OUT, DEFAULT, TEST, L1
+        IN, OUT, DEFAULT, TEST, ALGAE
     };
 
     private Map<IntakeState, Double> stateMap = new HashMap<>();
@@ -44,10 +44,10 @@ public class Intake extends SubsystemBase {
         sparkMaxConfig.smartCurrentLimit(20, 20);
         motor.configure(sparkMaxConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
-        stateMap.put(IntakeState.DEFAULT, -1.0);
+        stateMap.put(IntakeState.DEFAULT, 0.3);
         stateMap.put(IntakeState.IN, -12.0);
         stateMap.put(IntakeState.OUT, 12.0);
-        stateMap.put(IntakeState.L1, -5.0);
+        stateMap.put(IntakeState.ALGAE, 1.0);
         
         this.setDefaultCommand(this.set(IntakeState.DEFAULT).repeatedly());
 
